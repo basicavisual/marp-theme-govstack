@@ -45,7 +45,7 @@ Marp for VS Code can load a theme from a URL, which works in every workspace wit
 ```json
 {
   "markdown.marp.themes": [
-    "https://raw.githubusercontent.com/basicavisual/marp-theme-govstack/v0.1.0/govstack.css"
+    "https://raw.githubusercontent.com/basicavisual/marp-theme-govstack/v0.1.1/govstack.css"
   ],
   "markdown.marp.html": "all"
 }
@@ -87,7 +87,7 @@ npm install --save-dev ../marp-theme-govstack
 From GitHub, pinned to a release:
 
 ```sh
-npm install --save-dev github:basicavisual/marp-theme-govstack#v0.1.0
+npm install --save-dev github:basicavisual/marp-theme-govstack#v0.1.1
 ```
 
 ### Marp CLI

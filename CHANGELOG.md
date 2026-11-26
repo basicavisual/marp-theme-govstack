@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-11-26)
 
 - Inline code no longer wraps mid-word, so names like `high-five` stay on one line.
 - Demo deck updated to show code, illustrations and combined classes.
