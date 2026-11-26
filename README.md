@@ -28,13 +28,13 @@ Marp for VS Code can load a theme from a URL, which works in every workspace wit
 ```json
 {
   "markdown.marp.themes": [
-    "https://cdn.jsdelivr.net/gh/basicavisual/marp-theme-govstack@v0.1.0/govstack.css"
+    "https://raw.githubusercontent.com/basicavisual/marp-theme-govstack/v0.1.0/govstack.css"
   ],
   "markdown.marp.html": "all"
 }
 ```
 
-Keep the version in the URL, so that a new release doesn't change existing decks until you update it. After changing the URL, run **Developer: Reload Window**, because the extension caches the theme it fetched.
+Keep the version in the URL, so that a new release doesn't change existing decks until you update it. Don't use a jsDelivr URL with `@version` here: Marp for VS Code encodes the `@` as `%40`, and jsDelivr rejects that. After changing the URL, run **Developer: Reload Window**, because the extension caches the theme it fetched.
 
 A local file path doesn't work in User settings. Marp for VS Code resolves every path from the current workspace folder and ignores anything outside it.
 
