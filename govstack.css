@@ -124,6 +124,8 @@ pre {
   line-height: 1.5;
 }
 pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+/* Keep short inline code like `high-five` on one line */
+:not(pre) > code { white-space: nowrap; }
 
 table {
   border-collapse: collapse;

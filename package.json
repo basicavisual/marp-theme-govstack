@@ -35,6 +35,7 @@
   "scripts": {
     "embed": "python3 tools/embed-assets.py",
     "check": "tools/check-theme.sh",
-    "demo": "marp --theme-set govstack.css --html demo.md -o demo.html"
+    "demo": "marp --theme-set govstack.css --html demo.md -o demo.html",
+    "screenshots": "tools/screenshots.sh"
   }
 }

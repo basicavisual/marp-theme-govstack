@@ -2,16 +2,18 @@
 marp: true
 theme: govstack
 paginate: true
-footer: GovStack theme · iteration 1
+footer: GovStack theme for Marp
 ---
 
 <!-- _class: lead -->
+<!-- _paginate: skip -->
+<!-- _footer: "" -->
 
-<mark>Style</mark>
+<mark>Demo</mark>
 
 # GovStack theme for Marp
 
-Colors and typography from the GovStack style sheets
+Colours, typography, logo and illustrations from the GovStack style guide
 
 ---
 
@@ -38,23 +40,50 @@ Open Sans for running text. **Bold** for emphasis, *italic* where needed, and [l
 
 ---
 
-## Table
+## Tables
 
-| Try | Result |
+| Class | Use it for |
 |---|---|
-| `RECOMMENDED` on each type | A wallet may skip all three |
-| `REQUIRED` on each type | Every wallet must accept all three |
-| An extension per type | The choice becomes skippable |
+| `lead` | Title and closing slides |
+| `blue` | Section breaks |
+| `invert` | Slides that need to stand out |
+| `illustration-<name>` | An illustration beside the text |
 
 ---
 
-<!-- _class: invert -->
+## Code
+
+```yaml
+- id: '30'
+  level: REQUIRED
+  statement: The Wallet adds credentials of at least one type.
+  options:
+    - id: '30.1'
+      key: pass
+      level: OPTION
+      statement: The Wallet adds a pass from a PKPASS file.
+```
+
+---
+
+<!-- _class: illustration-wallet -->
+
+## Illustrations
+
+Add `illustration-<name>` to a slide's class to place an illustration in a right-hand column.
+
+Available: `catalogue`, `chat`, `documents`, `high-five`, `layers`, `map`, `shapes` and `wallet`.
+
+---
+
+<!-- _class: invert illustration-chat -->
 
 ## Dark blue slide
 
 Text on dark blue, with a [link](https://govstack.global) and `code`.
 
 - Accent markers switch to yellow
+- Classes combine: this slide is `invert illustration-chat`
 
 ---
 
@@ -64,4 +93,4 @@ Text on dark blue, with a [link](https://govstack.global) and `code`.
 
 # Electric blue slide
 
-For section breaks
+For section breaks, with the cube stack

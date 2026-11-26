@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Inline code no longer wraps mid-word, so names like `high-five` stay on one line.
+- Demo deck updated to show code, illustrations and combined classes.
+- README shows screenshots of the demo, regenerated with `npm run screenshots`.
+
 ## 0.1.0 (2026-11-26)
 
 First release.
