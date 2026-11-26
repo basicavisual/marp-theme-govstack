@@ -38,6 +38,8 @@ Keep the version in the URL, so that a new release doesn't change existing decks
 
 A local file path doesn't work in User settings. Marp for VS Code resolves every path from the current workspace folder and ignores anything outside it.
 
+A workspace that sets its own `markdown.marp.themes` in `.vscode/settings.json` replaces this list instead of adding to it. In that workspace, include the theme URL in the workspace list too.
+
 ### VS Code, in one workspace
 
 A path in `markdown.marp.themes` is resolved from the workspace root, and the file must be inside the workspace.
@@ -101,6 +103,14 @@ marp.themeSet.add(css)
 
 The same `themeSet.add(css)` call works on a `Marpit` instance.
 
+### Troubleshooting
+
+If the preview shows Marp's default theme, the theme failed to load. Marp doesn't say so in the preview. To find out why, open the newest extension log (`~/.config/Code/logs/<session>/window<n>/exthost/exthost.log` on Linux) and look for lines that mention `marp`. On other systems, find the logs folder with **Developer: Open Logs Folder**.
+
+- `Failed fetching … (400)` or similar: the URL is wrong or unreachable. Open it in a browser to check.
+- `Failed to register custom theme … Unknown word`: the CSS has a syntax error at the line given. See [Develop](#develop).
+- No error: check that the deck's front matter says `theme: govstack`, that the workspace is trusted, and that a workspace setting isn't replacing the theme list.
+
 ## Slide classes
 
 Set a class on one slide with `<!-- _class: name -->`, or on every following slide with `<!-- class: name -->`. Classes combine: `<!-- _class: invert illustration-chat -->`.
@@ -141,6 +151,7 @@ Headings use IBM Plex Sans (heading 5 uses IBM Plex Mono), and body text uses Op
 - `assets/` holds the source images. After changing them, run `npm run embed` (or `python3 tools/embed-assets.py`) to regenerate the embedded block.
 - `npm run check` (or `tools/check-theme.sh`) confirms the theme parses. Marp silently falls back to its default theme on any CSS syntax error, and this script prints the error and its line number instead.
 - `demo.md` shows every slide style. `npm run demo` renders it to `demo.html`.
+- To release, bump `version` in `package.json`, add a section to `CHANGELOG.md`, update the version in the URL and npm examples in this README, commit, then tag `v<version>` and push the tag. Existing decks keep the version in their URL until someone updates it.
 - `resources/` holds the GovStack style-guide sheets for colour and typography that the theme's tokens come from. They are reference only and are not shipped in the package.
 
 ## Licence
