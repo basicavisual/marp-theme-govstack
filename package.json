@@ -1,0 +1,40 @@
+{
+  "name": "marp-theme-govstack",
+  "version": "0.1.0",
+  "description": "GovStack theme for Marp and Marpit slide decks",
+  "homepage": "https://github.com/basicavisual/marp-theme-govstack#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/basicavisual/marp-theme-govstack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/basicavisual/marp-theme-govstack/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "marp",
+    "marpit",
+    "marp-theme",
+    "govstack",
+    "slides"
+  ],
+  "main": "govstack.css",
+  "style": "govstack.css",
+  "exports": {
+    ".": "./govstack.css",
+    "./govstack.css": "./govstack.css",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "govstack.css",
+    "assets/",
+    "demo.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "embed": "python3 tools/embed-assets.py",
+    "check": "tools/check-theme.sh",
+    "demo": "marp --theme-set govstack.css --html demo.md -o demo.html"
+  }
+}

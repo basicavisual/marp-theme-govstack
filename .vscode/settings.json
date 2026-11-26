@@ -1,0 +1,4 @@
+{
+  "markdown.marp.themes": ["./govstack.css"],
+  "markdown.marp.html": "all"
+}
